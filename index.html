@@ -159,6 +159,7 @@ document.addEventListener("click", function (e) {
 <li class="paper"><mark>"Arrears, Investment, and the Persistence of Crises,"</mark> Dec 2026 <div class="btn-group btn-group-sm" role="group">
 <a href="./docs/M_arrears_investment.pdf" class="btn btn-light loglesk-event-name=PDF loglesk-event-paper=arrears">PDF</a>
 <a href="./docs/M_arrears_investment_slides.pdf" class="btn btn-light loglesk-event-name=Slides loglesk-event-paper=arrears">Slides</a>
+<button type="button" class="btn btn-light loglesk-event-name=Video loglesk-event-paper=arrears" data-bs-toggle="modal" data-bs-target="#arrearsVideoModal">Video</button>
 <button type="button" class="btn btn-light loglesk-event-name=Bib loglesk-event-paper=arrears" data-bs-toggle="modal" data-bs-target="#arrearsModal">Bib</button>
 </div><br>
 <div class="modal fade" id="arrearsModal" tabindex="-1" role="dialog">
@@ -175,6 +176,22 @@ title = "Arrears, Investment, and the Persistence of Crises",
 note = "Working paper",
 month = "12",
 year = "2026", }</pre>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="arrearsVideoModal" tabindex="-1" role="dialog">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="arrearsVideolabel">Arrears, Investment, and the Persistence of Crises</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <video class="w-100" controls preload="none" playsinline data-src="./video/M_arrears_investment.mp4"></video>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
@@ -216,6 +233,7 @@ year = "2026", }</pre>
 <a href="docs/KM_partial.pdf" class="btn btn-light loglesk-event-name=PDF loglesk-event-paper=partial">PDF</a> 
 <a href="./docs/KM_slides.pdf" class="btn btn-light loglesk-event-name=Slides loglesk-event-paper=partial">Slides</a> 
 <a href="https://github.com/gabrielgggg/Partial-Default-Replication" class="btn btn-light loglesk-event-name=Code loglesk-event-paper=partial">Code</a> 
+<button type="button" class="btn btn-light loglesk-event-name=Video loglesk-event-paper=partial" data-bs-toggle="modal" data-bs-target="#partialVideoModal">Video</button>
 <button type="button" class="btn btn-light loglesk-event-name=Bib loglesk-event-paper=partial" data-bs-toggle="modal" data-bs-target="#partialModal">Bib</button>
 </div><br>
 with <a href="https://sangdongkim.com/" class="text-secondary">Sangdong Kim</a><br>
@@ -233,6 +251,22 @@ title = "Debt Capacity and the Anatomy of Sovereign Crises",
 note = "Working paper",
 month = "11",
 year = "2026", }</pre>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="partialVideoModal" tabindex="-1" role="dialog">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="partialVideolabel">Debt Capacity and the Anatomy of Sovereign Crises</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <video class="w-100" controls preload="none" playsinline data-src="./video/KM_partial.mp4"></video>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
@@ -932,6 +966,22 @@ author = "Yan Bai and Seon Tae Kim and Gabriel Mihalache", }</pre>
     });
 
     footer.insertBefore(btn, footer.firstChild);
+  });
+})();
+
+/* Paper videos: load src when the modal opens; pause and rewind on close. */
+(function () {
+  document.querySelectorAll(".modal").forEach(function (modal) {
+    var video = modal.querySelector("video[data-src]");
+    if (!video) return;
+    modal.addEventListener("show.bs.modal", function () {
+      var src = video.getAttribute("data-src");
+      if (src && !video.getAttribute("src")) video.setAttribute("src", src);
+    });
+    modal.addEventListener("hide.bs.modal", function () {
+      video.pause();
+      try { video.currentTime = 0; } catch (e) {}
+    });
   });
 })();
 </script>
