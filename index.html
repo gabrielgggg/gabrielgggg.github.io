@@ -974,9 +974,11 @@ author = "Yan Bai and Seon Tae Kim and Gabriel Mihalache", }</pre>
   document.querySelectorAll(".modal").forEach(function (modal) {
     var video = modal.querySelector("video[data-src]");
     if (!video) return;
-    modal.addEventListener("show.bs.modal", function () {
+    modal.addEventListener("shown.bs.modal", function () {
       var src = video.getAttribute("data-src");
       if (src && !video.getAttribute("src")) video.setAttribute("src", src);
+      var play = video.play();
+      if (play && play.catch) play.catch(function () {});
     });
     modal.addEventListener("hide.bs.modal", function () {
       video.pause();
