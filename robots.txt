@@ -1,3 +1,2 @@
 User-agent: *
 Disallow: /slide/
-Disallow: /c-vitae/genealogy/
