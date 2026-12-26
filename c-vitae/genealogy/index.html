@@ -78,6 +78,39 @@ svg.tree text { font-family: var(--gm-font-sans); }
 @media (max-width: 767.98px) {
   .tree-scroll > svg.tree { min-width: 760px; }
 }
+.cartoon-figure { margin: 0 0 1rem; }
+.cartoon-frame { position: relative; display: block; width: 1280px; max-width: 100%; margin: 0 auto; }
+.cartoon-frame > img { display: block; width: 100%; }
+.cartoon-frame .hotspot {
+  position: absolute; margin: 0; padding: 0; border: 0; background: transparent;
+  border-radius: 50%; cursor: default; -webkit-tap-highlight-color: transparent;
+}
+.cartoon-frame .hotspot:focus { outline: none; }
+.cartoon-frame .hotspot:focus-visible { outline: 2px solid rgba(255,255,255,0.95); outline-offset: 1px; box-shadow: 0 0 0 4px rgba(var(--gm-scarlet-rgb), 0.6); }
+.cartoon-frame .nametag {
+  position: absolute; left: 50%; bottom: calc(100% + 7px); transform: translate(-50%, 4px);
+  white-space: nowrap; pointer-events: none;
+  font-family: var(--gm-font-sans); font-size: 0.9rem; font-weight: 600; line-height: 1.2;
+  color: var(--gm-text); background: rgba(255,255,255,0.96);
+  border: 1px solid var(--gm-border); border-top: 2px solid var(--gm-scarlet); border-radius: 4px;
+  padding: 0.22rem 0.55rem 0.25rem; box-shadow: 0 2px 6px rgba(33,35,37,0.18);
+  opacity: 0; visibility: hidden; transition: opacity 0.16s ease, transform 0.16s ease, visibility 0s linear 0.16s;
+}
+.cartoon-frame .nametag::after {
+  content: ""; position: absolute; left: 50%; top: 100%; width: 7px; height: 7px; margin: -4px 0 0 -4px;
+  background: rgba(255,255,255,0.96); border-right: 1px solid var(--gm-border); border-bottom: 1px solid var(--gm-border);
+  transform: rotate(45deg);
+}
+.cartoon-frame .nametag.start { left: 0; transform: translate(0, 4px); }
+.cartoon-frame .nametag.start::after { left: 38%; }
+.cartoon-frame .hotspot:hover .nametag,
+.cartoon-frame .hotspot:focus .nametag,
+.cartoon-frame .hotspot.show .nametag { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition-delay: 0s; }
+.cartoon-frame .hotspot:hover .nametag.start,
+.cartoon-frame .hotspot:focus .nametag.start,
+.cartoon-frame .hotspot.show .nametag.start { transform: translate(0, 0); }
+.cartoon-caption { margin: 0.4rem 0 0; text-align: center; font-size: 0.85rem; color: var(--gm-muted); }
+@media (max-width: 575.98px) { .cartoon-frame .nametag { font-size: 0.8rem; padding: 0.18rem 0.45rem 0.2rem; } }
 </style>
 <title>Academic Genealogy &mdash; Gabriel Mihalache</title>
 <script defer src="https://loglesk.io/js/script.js" data-key="q6wfc"></script>
@@ -90,7 +123,19 @@ svg.tree text { font-family: var(--gm-font-sans); }
 <div class="row">
 <div class="col">
 
-  <img src="./cartoon.jpg" class="img-fluid rounded mx-auto img-thumbnail" style="max-width: 100%; height: auto; width: 1280px" alt="Four Generations">
+<figure class="cartoon-figure">
+<div class="cartoon-frame">
+  <img src="./cartoon.jpg" class="img-fluid rounded mx-auto img-thumbnail" style="max-width: 100%; height: auto; width: 1280px" alt="Left to right: Gabriel Mihalache, George Alessandria, Thomas J. Sargent, Yan Bai, Patrick J. Kehoe, and Fabrizio Perri">
+  <button type="button" class="hotspot" style="left:3.5%;top:26.0%;width:14.5%;height:21.0%" aria-label="Gabriel Mihalache"><span class="nametag start" aria-hidden="true">Gabriel Mihalache</span></button>
+  <button type="button" class="hotspot" style="left:21.0%;top:22.0%;width:11.5%;height:20.0%" aria-label="George Alessandria"><span class="nametag" aria-hidden="true">George Alessandria</span></button>
+  <button type="button" class="hotspot" style="left:29.0%;top:27.5%;width:11.5%;height:20.0%" aria-label="Thomas J. Sargent"><span class="nametag" aria-hidden="true">Thomas J. Sargent</span></button>
+  <button type="button" class="hotspot" style="left:46.0%;top:34.5%;width:13.0%;height:22.0%" aria-label="Yan Bai"><span class="nametag" aria-hidden="true">Yan Bai</span></button>
+  <button type="button" class="hotspot" style="left:55.5%;top:9.5%;width:11.5%;height:23.0%" aria-label="Patrick J. Kehoe"><span class="nametag" aria-hidden="true">Patrick J. Kehoe</span></button>
+  <button type="button" class="hotspot" style="left:80.0%;top:15.5%;width:14.5%;height:26.0%" aria-label="Fabrizio Perri"><span class="nametag" aria-hidden="true">Fabrizio Perri</span></button>
+</div>
+<figcaption class="cartoon-caption">Left to right: Gabriel Mihalache, George Alessandria, Thomas J. Sargent, Yan Bai, Patrick J. Kehoe, and Fabrizio Perri.</figcaption>
+</figure>
+<script>document.querySelectorAll('.cartoon-frame .hotspot').forEach(function(b){b.addEventListener('click',function(){var on=b.classList.contains('show');document.querySelectorAll('.cartoon-frame .hotspot.show').forEach(function(o){o.classList.remove('show');});if(!on){b.classList.add('show');}});});document.addEventListener('click',function(e){if(!e.target.closest('.cartoon-frame .hotspot')){document.querySelectorAll('.cartoon-frame .hotspot.show').forEach(function(o){o.classList.remove('show');});}});</script>
 
 <table class="table genealogy">
 <thead>
